@@ -1,0 +1,632 @@
+/* ===================================
+   TECH-MEETS-FANTASY THEME
+   Code of the Heart by Tobe Nwanna
+   =================================== */
+
+:root {
+    --code-green: #00ff41;
+    --magic-purple: #b794f4;
+    --deep-purple: #6b46c1;
+    --terminal-bg: #0d1117;
+    --card-bg: #161b22;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --accent-cyan: #58a6ff;
+    --error-red: #ff6b6b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lora', serif;
+    background: linear-gradient(135deg, #0d1117 0%, #1a0b2e 100%);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* ===================================
+   ANIMATED BACKGROUND
+   =================================== */
+
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stars::before,
+.stars::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--code-green);
+    box-shadow:
+        100px 200px var(--magic-purple),
+        300px 100px var(--code-green),
+        500px 300px var(--accent-cyan),
+        700px 150px var(--magic-purple),
+        900px 250px var(--code-green),
+        1100px 100px var(--accent-cyan),
+        200px 400px var(--magic-purple),
+        400px 350px var(--code-green),
+        600px 450px var(--accent-cyan),
+        800px 400px var(--magic-purple),
+        1000px 500px var(--code-green),
+        150px 600px var(--accent-cyan);
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* ===================================
+   CONTAINER & LAYOUT
+   =================================== */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===================================
+   HERO SECTION
+   =================================== */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 4rem 0;
+}
+
+.genre-tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--code-green);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.book-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--code-green) 0%, var(--magic-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+}
+
+.code-bracket {
+    font-family: 'Fira Code', monospace;
+    color: var(--accent-cyan);
+    -webkit-text-fill-color: var(--accent-cyan);
+    font-weight: 400;
+}
+
+.subtitle {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.author {
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+}
+
+.author-name {
+    color: var(--magic-purple);
+    font-weight: 600;
+}
+
+/* ===================================
+   RELEASE INFO & COUNTDOWN
+   =================================== */
+
+.release-info {
+    margin-bottom: 3rem;
+}
+
+.release-text {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.release-date {
+    color: var(--code-green);
+    font-weight: 600;
+}
+
+.countdown {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid var(--magic-purple);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    min-width: 100px;
+    box-shadow: 0 0 20px rgba(183, 148, 244, 0.2);
+}
+
+.countdown-number {
+    font-family: 'Fira Code', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--code-green);
+    line-height: 1;
+}
+
+.countdown-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    letter-spacing: 1px;
+}
+
+/* ===================================
+   CTA BUTTON
+   =================================== */
+
+.cta-button {
+    background: linear-gradient(135deg, var(--deep-purple) 0%, var(--magic-purple) 100%);
+    color: white;
+    border: none;
+    padding: 1.25rem 3rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(183, 148, 244, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Lora', serif;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(183, 148, 244, 0.6);
+}
+
+.btn-text {
+    font-family: 'Lora', serif;
+}
+
+.btn-price {
+    font-family: 'Fira Code', monospace;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+}
+
+/* ===================================
+   CONTENT SECTIONS
+   =================================== */
+
+section {
+    padding: 5rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.section-title {
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    color: var(--accent-cyan);
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+.title-decoration {
+    color: var(--magic-purple);
+}
+
+.closing-bracket {
+    font-family: 'Fira Code', monospace;
+    font-size: 1.5rem;
+    color: var(--accent-cyan);
+    margin-top: 2rem;
+}
+
+/* ===================================
+   SYNOPSIS SECTION
+   =================================== */
+
+.synopsis {
+    background: rgba(22, 27, 34, 0.6);
+    backdrop-filter: blur(10px);
+}
+
+.synopsis-content {
+    background: var(--card-bg);
+    border: 1px solid var(--deep-purple);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.synopsis-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1.125rem;
+    line-height: 1.8;
+}
+
+.synopsis-content p:last-child {
+    margin-bottom: 0;
+}
+
+.tagline-end {
+    text-align: center;
+    font-size: 1.25rem;
+    color: var(--magic-purple);
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(183, 148, 244, 0.2);
+}
+
+/* ===================================
+   EXCERPT SECTION
+   =================================== */
+
+.excerpt-content {
+    background: var(--card-bg);
+    border: 1px solid var(--code-green);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 30px rgba(0, 255, 65, 0.1);
+}
+
+.excerpt-text {
+    margin-bottom: 1.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+}
+
+.code-block {
+    background: var(--terminal-bg);
+    border: 1px solid var(--error-red);
+    border-left: 4px solid var(--error-red);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    overflow-x: auto;
+}
+
+.code-block code {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: var(--error-red);
+    line-height: 1.6;
+    white-space: pre;
+}
+
+.inline-code {
+    font-family: 'Fira Code', monospace;
+    background: rgba(88, 166, 255, 0.1);
+    color: var(--accent-cyan);
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+/* ===================================
+   AUTHOR SECTION
+   =================================== */
+
+.author-section {
+    background: rgba(22, 27, 34, 0.6);
+    backdrop-filter: blur(10px);
+}
+
+.author-content {
+    background: var(--card-bg);
+    border: 1px solid var(--deep-purple);
+    border-radius: 12px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.author-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--magic-purple);
+    box-shadow: 0 0 30px rgba(183, 148, 244, 0.4);
+}
+
+.author-bio h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: var(--magic-purple);
+    margin-bottom: 1rem;
+}
+
+.author-bio p {
+    margin-bottom: 1.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+}
+
+.author-stack {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: var(--code-green);
+    background: var(--terminal-bg);
+    padding: 1rem;
+    border-radius: 6px;
+    border-left: 4px solid var(--code-green);
+}
+
+/* ===================================
+   FINAL CTA SECTION
+   =================================== */
+
+.final-cta {
+    text-align: center;
+    padding: 6rem 0;
+}
+
+.final-cta h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--code-green) 0%, var(--magic-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cta-subtitle {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+
+footer {
+    background: var(--terminal-bg);
+    padding: 2rem 0;
+    text-align: center;
+    border-top: 1px solid var(--deep-purple);
+}
+
+.footer-text {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
+
+.comment {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+/* ===================================
+   MODAL
+   =================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border: 2px solid var(--error-red);
+    border-radius: 12px;
+    padding: 3rem;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 50px rgba(255, 107, 107, 0.3);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: var(--error-red);
+}
+
+.modal-content h2 {
+    font-family: 'Fira Code', monospace;
+    color: var(--error-red);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.modal-code {
+    background: var(--terminal-bg);
+    border: 1px solid var(--error-red);
+    border-left: 4px solid var(--error-red);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.modal-code code {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: var(--code-green);
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.modal-button {
+    background: var(--error-red);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Fira Code', monospace;
+    width: 100%;
+}
+
+.modal-button:hover {
+    background: #ff5252;
+    transform: translateY(-2px);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    section {
+        padding: 3rem 0;
+    }
+
+    .countdown {
+        gap: 1rem;
+    }
+
+    .countdown-item {
+        min-width: 80px;
+        padding: 0.75rem 1rem;
+    }
+
+    .countdown-number {
+        font-size: 2rem;
+    }
+
+    .author-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+    }
+
+    .author-photo {
+        width: 150px;
+        height: 150px;
+    }
+
+    .synopsis-content,
+    .excerpt-content,
+    .author-content {
+        padding: 1.5rem;
+    }
+
+    .cta-button {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    .modal-content {
+        padding: 2rem;
+        width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    .countdown-item {
+        min-width: 70px;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .countdown-number {
+        font-size: 1.5rem;
+    }
+
+    .countdown-label {
+        font-size: 0.65rem;
+    }
+}
